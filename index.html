@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熱銷嚴選商品 - 官方正品．限時特惠</title>
+  <meta name="description" content="嚴選人氣熱銷商品，全家超商取貨付款好安心！立即點擊搶購，享受專屬優惠。">
+  
+  <style>
+    :root {
+      --primary: #ff5722;
+      --primary-hover: #f4511e;
+      --primary-light: #fff3e0;
+      --accent: #2e7d32;
+      --fami-blue: #007cc3;
+      --fami-green: #00a040;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 90px; /* 預留底部固定購物欄空間 */
+    }
+
+    /* 頂部導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(255, 87, 34, 0.3);
+    }
+    .nav-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* 容器統一樣式 */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 首頁焦點區 (Hero Section) */
+    .hero {
+      padding: 40px 0 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero {
+        padding: 20px 0;
+      }
+    }
+
+    /* 商品主圖展示 */
+    .product-gallery {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      position: relative;
+    }
+    .product-img-wrapper {
+      position: relative;
+      border-radius: calc(var(--radius) - 4px);
+      overflow: hidden;
+      background: #edf2f7;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #e53e3e;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 商品資訊 */
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sales-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d97706;
+      font-weight: 600;
+    }
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 2px;
+    }
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #1a202c;
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 1.6rem;
+      }
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* 價格區域 */
+    .price-box {
+      background: #fff8f5;
+      border: 1px dashed #ffab91;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .price-curr {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .price-curr small {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .price-orig {
+      font-size: 1.1rem;
+      color: #a0aec0;
+      text-decoration: line-through;
+    }
+    .price-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+
+    /* 全家好賣+ 信賴標籤 */
+    .trust-fami-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ebf8ff;
+      border-left: 4px solid var(--fami-blue);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: #2b6cb0;
+    }
+    .trust-fami-badge svg {
+      flex-shrink: 0;
+    }
+
+    /* 主要行動呼籲 (CTA) 按鈕 */
+    .cta-btn-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff6b35 0%, #ff4b2b 100%);
+      color: white;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 16px 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(255, 75, 43, 0.35);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cta-btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 75, 43, 0.45);
+    }
+    .cta-btn-main svg {
+      transition: transform 0.2s ease;
+    }
+    .cta-btn-main:hover svg {
+      transform: translateX(4px);
+    }
+    .cta-subtext {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 核心特色卡片 */
+    .section-title {
+      text-align: center;
+      margin: 48px 0 24px;
+    }
+    .section-title h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a202c;
+      margin-bottom: 8px;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* 購買流程說明 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: var(--bg-card);
+      padding: 28px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) {
+      .flow-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+    .step-item {
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--fami-green);
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .step-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 常見問答 FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-question:hover {
+      background: #fdfdfd;
+    }
+    .faq-answer {
+      padding: 0 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 30px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 手機底部懸浮購買列 (Sticky Bottom Bar) - 轉換率神器 */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+    }
+    .bar-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .bar-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .bar-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .bar-btn {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 3px 8px rgba(255, 87, 34, 0.35);
+      transition: background 0.2s;
+    }
+    .bar-btn:active {
+      background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導航 -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="brand-logo">
+        <span>✨ 嚴選好物館</span>
+        <span class="brand-badge">全家超取</span>
+      </a>
+      <!-- 導購連結 1: 頂部按鈕 -->
+      <a href="https://famistore.famiport.com.tw/famistore/users/3649796/malls/6afe6bba21d03da7a5904544" target="_blank" rel="noopener noreferrer" class="nav-btn">
+        前往賣場
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 商品主要展示區 (Hero) -->
+    <section class="hero">
+      <div class="hero-grid">
+        <!-- 商品主圖展示 (可隨時替換成你的商品照片) -->
+        <div class="product-gallery">
+          <div class="product-img-wrapper">
+            <span class="product-tag">🔥 限時下殺</span>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80" alt="精選熱銷商品展示" id="main-product-img">
+          </div>
+        </div>
+
+        <!-- 商品購買資訊 -->
+        <div class="hero-info">
+          <div class="sales-rating">
+            <span class="stars">★★★★★</span>
+            <span>4.9 / 5.0 (已售出 1,280+ 件)</span>
+          </div>
+
+          <h1 class="hero-title">【人氣嚴選熱銷商品】品質保證・超高CP值・日常必備首選</h1>
+          
+          <p class="hero-desc">
+            精心挑選頂級材質與做工，萬名買家一致好評推薦！全家好賣+平台安心保證，支援全家超商取貨付款，安心購物有保障。
+          </p>
+
+          <!-- 價格區塊 -->
+          <div class="price-box">
+            <div class="price-curr"><small>NT$</small> 499</div>
+            <div class="price-orig">原價 NT$ 899</div>
+            <span class="price-tag">現省 400 元</span>
+          </div>
+
+          <!-- 全家好賣+ 官方認證提示 -->
+          <div class="trust-fami-badge">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span><strong>全家好賣+ 官方結帳系統</strong>：支援全台 4,300+ 全家門市取貨付款，不需預先付款最安心！</span>
+          </div>
+
+          <!-- 導購連結 2: 核心下單按鈕 (CTA) -->
+          <div>
+            <a href="https://famistore.famiport.com.tw/famistore/users/3649796/malls/6afe6bba21d03da7a5904544" target="_blank" rel="noopener noreferrer" class="cta-btn-main">
+              <span>立即點此前往全家好賣+下單</span>
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+            <p class="cta-subtext">⚡ 點擊後將開啟全家好賣+安全結帳頁面，24 小時快速出貨</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 特色介紹區 -->
+    <section>
+      <div class="section-title">
+        <h2>為什麼選擇我們？四大核心亮點</h2>
+        <p>每一處細節都為你嚴格把關，帶給你最安心滿意的購物體驗</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3>100% 正品保障</h3>
+          <p>原廠直供、嚴格質檢，杜絕劣質仿冒品，讓你買得放心、用得開心。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3>24 小時快速出貨</h3>
+          <p>現貨在庫，下單後最快 24 小時內為你打包出貨，火速送達指定超商。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <h3>超商取貨付款</h3>
+          <p>支援全台全家便利商店取貨付款，見到包裹再付錢，無受騙風險。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 簡單四步購買流程 -->
+    <section>
+      <div class="section-title">
+        <h2>下單流程超簡單</h2>
+        <p>無需下載 APP，手機點擊 1 分鐘即可輕鬆完成訂單</p>
+      </div>
+
+      <div class="flow-steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h4>點擊按鈕</h4>
+          <p>點擊頁面上的下單按鈕進入好賣+專屬賣場</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h4>選擇數量</h4>
+          <p>在好賣+頁面挑選你需要的商品款式與數量</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h4>指定門市</h4>
+          <p>選擇你最方便取件的全家便利商店門市</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <h4>到店取貨付款</h4>
+          <p>收到簡訊到店取貨，付款開箱好安心</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常見問答 (FAQ) -->
+    <section>
+      <div class="section-title">
+        <h2>常見問題解答 (FAQ)</h2>
+        <p>如果有其他問題，也可以在下單後透過賣場即時聯繫我們</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Q: 下單後大約多久可以收到商品？ <span>▼</span></div>
+          <div class="faq-answer">
+            我們大部分商品均為現貨，下單後 1~2 個工作天內會至全家門市寄出。物流通常在寄出後 2~3 天送達您指定的門市，屆時會有簡訊通知您前往取件。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Q: 需要先匯款或刷卡嗎？ <span>▼</span></div>
+          <div class="faq-answer">
+            不用！我們全面支援全家好賣+的「超商取貨付款」服務，您可以等商品送達門市後，領取包裹時再以現金或全家支援的支付方式結帳即可。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Q: 點擊按鈕後會去哪裡？ <span>▼</span></div>
+          <div class="faq-answer">
+            點擊「立即下單」按鈕後，會直接開啟全家官方維護的「好賣+」安全購物頁面，您的訂單與個資均受全家官方資安防護。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部版權 -->
+  <footer>
+    <div class="container">
+      <p>© 2026 嚴選好物推薦館. All Rights Reserved.</p>
+      <p style="margin-top: 6px; font-size: 0.8rem; color: #a0aec0;">
+        本站為商品導購與介紹頁面，結帳與物流服務均由全家便利商店「好賣+」平台提供保障。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 手機版懸浮購買欄 (Mobile Sticky CTA) - 隨滑動永遠顯示在最下方 -->
+  <div class="mobile-bottom-bar">
+    <div class="bar-info">
+      <span class="bar-label">特惠熱銷中</span>
+      <span class="bar-price">NT$ 499</span>
+    </div>
+    <!-- 導購連結 3: 底部懸浮按鈕 -->
+    <a href="https://famistore.famiport.com.tw/famistore/users/3649796/malls/6afe6bba21d03da7a5904544" target="_blank" rel="noopener noreferrer" class="bar-btn">
+      立即下單 ❯
+    </a>
+  </div>
+
+</body>
+</html>
